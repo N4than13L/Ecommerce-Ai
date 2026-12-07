@@ -1,0 +1,84 @@
+# Blocks
+
+Reusable, self-contained UI blocks live in `src/components/blocks`. Each file is
+a single component that receives its data through typed props. Blocks do not
+import other blocks and do not read global state (no cart context, no router
+state), so you can copy one into another project and keep only its
+dependencies.
+
+Open `/blocks` in the running app to see every block with sample data. The page
+is lazy-loaded and linked from the footer.
+
+## Available blocks
+
+| Block | File | Props |
+| --- | --- | --- |
+| Product card | `product-card.tsx` | `product: Product` |
+| Product grid | `product-grid.tsx` | `children` (one `<li>` per card) |
+| Product filters | `product-filters.tsx` | current values, categories and change callbacks |
+| Quantity stepper | `quantity-stepper.tsx` | `value`, `onChange`, optional `min`, `max`, `label` |
+| Variant selector | `variant-selector.tsx` | `variants`, `selectedVariantId`, `onSelect`, optional `legend` |
+| Cart line item | `cart-line-item.tsx` | `item`, `onQuantityChange`, `onRemove`, optional `min`, `max` |
+| Order summary | `order-summary.tsx` | `items`, optional `children` for the primary action |
+| Checkout form | `checkout-form.tsx` | `values`, `errors`, `status`, `submitError`, `onFieldChange`, `onSubmit` |
+| Stat card | `stat-card.tsx` | `label`, `value`, optional `hint` |
+| Orders table | `orders-table.tsx` | `orders`, optional `caption` |
+
+## Copying a block
+
+1. Copy the file from `src/components/blocks` into your project.
+2. Read its header comment: it lists the dependencies and any routing notes.
+3. Install the dependencies it needs. The UI primitives come from shadcn/ui
+   (`src/components/ui`): `button`, `input`, `label`, `badge` and `separator`.
+4. Keep the imports it uses: `@/lib/money`, `@/lib/product`, `@/lib/format`,
+   `@/lib/utils`, `@/lib/checkout`, `@/lib/api` and `@/types`. If you only want
+   the markup, replace those helpers with your own equivalents.
+5. Pass real data through props. None of the blocks fetches data or stores it.
+
+`product-card.tsx` and `cart-line-item.tsx` use React Router's `Link` to point
+to `/product/:slug`. If your app does not use React Router, replace `Link` with
+an `<a href>`.
+
+`product-grid.tsx` is layout only. Compose it with the cards:
+
+```tsx
+<ProductGrid>
+  {products.map((product) => (
+    <li key={product.id} className="h-full">
+      <ProductCard product={product} />
+    </li>
+  ))}
+</ProductGrid>
+```
+
+## Data and money
+
+Blocks expect the domain types from `src/types`. Money is always an integer in
+minor units (`1999` is `$19.99`); format it with `formatMoney`. `OrderSummary`
+computes subtotal, shipping, sample tax and total with `calculateTotals`, a pure
+function in `src/lib/money.ts`. Replace those sample rates with your own rules.
+
+`CheckoutForm` is controlled and deliberately contains no validation. The demo
+calls `validateCheckout` from `src/lib/checkout.ts` and focuses the first invalid
+field. Card fields are **sample-only**: never send, store or log real card data.
+Connect your payment gateway through hosted fields or a redirect flow and create
+the order on your backend.
+
+## Styling
+
+Blocks use Tailwind CSS utilities and the theme tokens defined in
+`src/index.css` (`bg-card`, `text-muted-foreground`, `border`, `ring`, etc.).
+They follow the app's light and dark themes automatically. Keep the tokens (or
+map them to your own palette) and the blocks will match your design. Avoid
+inline styles so the tokens keep working.
+
+The tables render a real `<table>` from the `md` breakpoint up and stacked
+cards below it. That keeps them readable and avoids horizontal scrolling on
+small screens.
+
+## Accessibility
+
+The blocks use semantic HTML, labelled form controls, visible focus states,
+`aria-live` announcements for quantity changes, table captions and (`scope`)
+headers, and touch targets of at least 44 px. Keep these attributes when you
+adapt the markup, and test with a keyboard and a screen reader.

@@ -1,0 +1,316 @@
+import type { Money, Product } from "@/types";
+
+import { STORE_CURRENCY } from "@/lib/store-config";
+
+function usd(amount: number): Money {
+  return { amount, currency: STORE_CURRENCY };
+}
+
+/** Sample catalog. Replace it with your own products. */
+export const products: readonly Product[] = [
+  {
+    id: "prod_tshirt",
+    slug: "sample-t-shirt",
+    name: "Sample T-Shirt",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_apparel",
+    images: ["[FOTO: sample t-shirt]"],
+    featured: true,
+    tags: ["cotton", "unisex"],
+    createdAt: "2026-01-10T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_tshirt_s",
+        sku: "TSHIRT-S",
+        title: "Small",
+        price: usd(2400),
+        compareAtPrice: usd(2900),
+        stock: 12,
+        options: { size: "S" },
+      },
+      {
+        id: "var_tshirt_m",
+        sku: "TSHIRT-M",
+        title: "Medium",
+        price: usd(2400),
+        compareAtPrice: usd(2900),
+        stock: 8,
+        options: { size: "M" },
+      },
+      {
+        id: "var_tshirt_l",
+        sku: "TSHIRT-L",
+        title: "Large",
+        price: usd(2400),
+        compareAtPrice: usd(2900),
+        stock: 5,
+        options: { size: "L" },
+      },
+    ],
+  },
+  {
+    id: "prod_hoodie",
+    slug: "sample-hoodie",
+    name: "Sample Hoodie",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_apparel",
+    images: ["[FOTO: sample hoodie]"],
+    featured: true,
+    tags: ["cotton", "winter"],
+    createdAt: "2026-01-12T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_hoodie_s",
+        sku: "HOODIE-S",
+        title: "Small",
+        price: usd(5400),
+        stock: 6,
+        options: { size: "S" },
+      },
+      {
+        id: "var_hoodie_m",
+        sku: "HOODIE-M",
+        title: "Medium",
+        price: usd(5400),
+        stock: 10,
+        options: { size: "M" },
+      },
+      {
+        id: "var_hoodie_l",
+        sku: "HOODIE-L",
+        title: "Large",
+        price: usd(5400),
+        stock: 7,
+        options: { size: "L" },
+      },
+      {
+        id: "var_hoodie_xl",
+        sku: "HOODIE-XL",
+        title: "Extra large",
+        price: usd(5600),
+        stock: 3,
+        options: { size: "XL" },
+      },
+    ],
+  },
+  {
+    id: "prod_cap",
+    slug: "sample-cap",
+    name: "Sample Cap",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_accessories",
+    images: ["[FOTO: sample cap]"],
+    tags: ["cotton"],
+    createdAt: "2026-01-15T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_cap_one",
+        sku: "CAP-ONE",
+        title: "One size",
+        price: usd(2200),
+        stock: 20,
+        options: { size: "One size" },
+      },
+    ],
+  },
+  {
+    id: "prod_tote",
+    slug: "sample-tote-bag",
+    name: "Sample Tote Bag",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_accessories",
+    images: ["[FOTO: sample tote bag]"],
+    featured: true,
+    tags: ["canvas", "reusable"],
+    createdAt: "2026-01-18T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_tote_natural",
+        sku: "TOTE-NAT",
+        title: "Natural",
+        price: usd(1800),
+        stock: 15,
+        options: { color: "Natural" },
+      },
+      {
+        id: "var_tote_black",
+        sku: "TOTE-BLK",
+        title: "Black",
+        price: usd(1800),
+        stock: 9,
+        options: { color: "Black" },
+      },
+    ],
+  },
+  {
+    id: "prod_socks",
+    slug: "sample-socks",
+    name: "Sample Socks (3-pack)",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_apparel",
+    images: ["[FOTO: sample socks]"],
+    tags: ["cotton", "pack"],
+    createdAt: "2026-01-20T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_socks_one",
+        sku: "SOCKS-3PK",
+        title: "One size",
+        price: usd(1200),
+        stock: 30,
+        options: { size: "One size" },
+      },
+    ],
+  },
+  {
+    id: "prod_mug",
+    slug: "sample-mug",
+    name: "Sample Mug",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_home",
+    images: ["[FOTO: sample mug]"],
+    featured: true,
+    tags: ["ceramic", "kitchen"],
+    createdAt: "2026-01-22T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_mug_11",
+        sku: "MUG-11",
+        title: "11 oz",
+        price: usd(1500),
+        stock: 18,
+        options: { size: "11 oz" },
+      },
+      {
+        id: "var_mug_15",
+        sku: "MUG-15",
+        title: "15 oz",
+        price: usd(1700),
+        stock: 10,
+        options: { size: "15 oz" },
+      },
+    ],
+  },
+  {
+    id: "prod_bottle",
+    slug: "sample-water-bottle",
+    name: "Sample Water Bottle",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_home",
+    images: ["[FOTO: sample water bottle]"],
+    tags: ["steel", "outdoor"],
+    createdAt: "2026-01-25T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_bottle_500",
+        sku: "BOTTLE-500",
+        title: "500 ml",
+        price: usd(2600),
+        stock: 14,
+        options: { size: "500 ml" },
+      },
+      {
+        id: "var_bottle_750",
+        sku: "BOTTLE-750",
+        title: "750 ml",
+        price: usd(2900),
+        stock: 0,
+        options: { size: "750 ml" },
+      },
+    ],
+  },
+  {
+    id: "prod_notebook",
+    slug: "sample-notebook",
+    name: "Sample Notebook",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_stationery",
+    images: ["[FOTO: sample notebook]"],
+    tags: ["paper", "a5"],
+    createdAt: "2026-01-28T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_notebook_lined",
+        sku: "NOTE-LINED",
+        title: "Lined",
+        price: usd(1400),
+        stock: 25,
+        options: { ruling: "Lined" },
+      },
+      {
+        id: "var_notebook_dotted",
+        sku: "NOTE-DOTTED",
+        title: "Dotted",
+        price: usd(1400),
+        stock: 25,
+        options: { ruling: "Dotted" },
+      },
+    ],
+  },
+  {
+    id: "prod_pens",
+    slug: "sample-pen-set",
+    name: "Sample Pen Set",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_stationery",
+    images: ["[FOTO: sample pen set]"],
+    tags: ["office"],
+    createdAt: "2026-02-01T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_pens_black",
+        sku: "PENS-BLK",
+        title: "Black ink",
+        price: usd(900),
+        stock: 40,
+        options: { color: "Black" },
+      },
+      {
+        id: "var_pens_blue",
+        sku: "PENS-BLU",
+        title: "Blue ink",
+        price: usd(900),
+        stock: 35,
+        options: { color: "Blue" },
+      },
+    ],
+  },
+  {
+    id: "prod_poster",
+    slug: "sample-poster",
+    name: "Sample Poster",
+    description:
+      "Sample product description for the storefront demo. Replace it with your own copy.",
+    categoryId: "cat_home",
+    images: ["[FOTO: sample poster]"],
+    tags: ["print", "wall art"],
+    createdAt: "2026-02-04T09:00:00.000Z",
+    variants: [
+      {
+        id: "var_poster_a3",
+        sku: "POSTER-A3",
+        title: "A3",
+        price: usd(1900),
+        stock: 8,
+        options: { size: "A3" },
+      },
+      {
+        id: "var_poster_a2",
+        sku: "POSTER-A2",
+        title: "A2",
+        price: usd(2400),
+        stock: 0,
+        options: { size: "A2" },
+      },
+    ],
+  },
+];
