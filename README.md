@@ -65,6 +65,10 @@ src/
   types/                Domain types (money, products, cart, orders, customers)
 docs/
   blocks.md             How to copy and adapt a block
+ai-kit/
+  context/              Project, rules, data model, state and quality context
+  prompts/              Reusable prompts for AI sessions
+  templates/            Plan, review and handoff templates
 ```
 
 ## Storefront
@@ -113,6 +117,14 @@ from desktop tables to mobile cards.
 Open `/blocks` to see all of them with sample data. See
 [docs/blocks.md](./docs/blocks.md) for the props table, how to copy a block and
 which theme tokens and accessibility rules to keep.
+
+## AI kit
+
+`ai-kit/` contains portable context and prompts for continuing the project with
+an AI agent: project and data-model context, working rules, current state, a
+quality checklist, reusable prompts and handoff templates. Start with
+[ai-kit/README.md](./ai-kit/README.md). The kit is a snapshot; the code and
+`AGENTS.md` remain authoritative.
 
 ## Theme
 

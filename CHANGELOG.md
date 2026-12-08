@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Added
+
+- `ai-kit/` with portable context, working rules, prompts and templates for
+  continuing the project with an AI agent.
+- README section for the AI kit and its place in the project structure.
+
+### Changed
+
+- Excluded `ai-kit/` from Tailwind content scanning so prompts and docs do not
+  generate unused utility classes.
+
 ## 0.4.0 — 2026-12-06
 
 ### Added
