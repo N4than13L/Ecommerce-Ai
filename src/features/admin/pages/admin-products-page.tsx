@@ -25,7 +25,7 @@ export default function AdminProductsPage() {
   return (
     <div>
       <header className="max-w-2xl">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="text-page-title font-semibold tracking-tight">
           Products
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">

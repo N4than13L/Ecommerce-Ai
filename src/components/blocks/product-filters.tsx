@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { isProductSort, type ProductSort } from "@/lib/api";
@@ -6,10 +8,10 @@ import type { Category } from "@/types";
 /**
  * ProductFilters — search, category and sort controls for a product list.
  *
- * Dependencies: @/components/ui/input, @/components/ui/label, @/lib/api
- * (`ProductSort`, `isProductSort`), @/types. Fully controlled: pass the
- * current values and callbacks. The demo keeps the filters in the URL, but
- * the block itself does not read or write the router.
+ * Dependencies: react, @/components/ui/input, @/components/ui/label,
+ * @/lib/api (`ProductSort`, `isProductSort`), @/types. Fully controlled: pass
+ * the current values and callbacks. Input ids come from `useId`, so several
+ * instances can share a page. The block does not read or write the router.
  */
 const SORT_OPTIONS: readonly { value: ProductSort; label: string }[] = [
   { value: "featured", label: "Featured" },
@@ -46,6 +48,10 @@ export function ProductFilters({
   onSortChange,
   onClear,
 }: ProductFiltersProps) {
+  const idPrefix = useId();
+  const searchId = `${idPrefix}-search`;
+  const categoryId = `${idPrefix}-category`;
+  const sortId = `${idPrefix}-sort`;
   const hasActiveFilters =
     search !== "" || categorySlug !== "" || sort !== "featured";
 
@@ -57,9 +63,9 @@ export function ProductFilters({
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
       >
         <div className="space-y-2 sm:col-span-2 lg:col-span-1">
-          <Label htmlFor="product-search">Search</Label>
+          <Label htmlFor={searchId}>Search</Label>
           <Input
-            id="product-search"
+            id={searchId}
             type="search"
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
@@ -69,9 +75,9 @@ export function ProductFilters({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="product-category">Category</Label>
+          <Label htmlFor={categoryId}>Category</Label>
           <select
-            id="product-category"
+            id={categoryId}
             className={selectClassName}
             value={categorySlug}
             disabled={categoriesLoading}
@@ -87,9 +93,9 @@ export function ProductFilters({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="product-sort">Sort by</Label>
+          <Label htmlFor={sortId}>Sort by</Label>
           <select
-            id="product-sort"
+            id={sortId}
             className={selectClassName}
             value={sort}
             onChange={(event) => {

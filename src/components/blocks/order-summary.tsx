@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ReactNode } from "react";
 
 import { Separator } from "@/components/ui/separator";
@@ -7,9 +8,10 @@ import type { CartItem } from "@/types";
 /**
  * OrderSummary — subtotal, shipping, sample tax, discount and total.
  *
- * Dependencies: @/components/ui/separator, @/lib/money, @/types. Totals come
- * from the pure `calculateTotals` function. Pass the primary action (for
- * example a checkout button) as children; the block does not navigate.
+ * Dependencies: react, @/components/ui/separator, @/lib/money, @/types.
+ * Totals come from the pure `calculateTotals` function. The heading id comes
+ * from `useId`, so several summaries can share a page. Pass the primary action
+ * (for example a checkout button) as children; the block does not navigate.
  */
 interface OrderSummaryProps {
   items: readonly CartItem[];
@@ -17,14 +19,15 @@ interface OrderSummaryProps {
 }
 
 export function OrderSummary({ items, children }: OrderSummaryProps) {
+  const headingId = useId();
   const totals = calculateTotals(items);
 
   return (
     <section
-      aria-labelledby="summary-heading"
+      aria-labelledby={headingId}
       className="rounded-xl border bg-card p-4 text-card-foreground sm:p-6"
     >
-      <h2 id="summary-heading" className="text-lg font-semibold">
+      <h2 id={headingId} className="text-lg font-semibold">
         Order summary
       </h2>
 

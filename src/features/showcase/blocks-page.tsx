@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 
 import { CartLineItem } from "@/components/blocks/cart-line-item";
@@ -102,23 +102,56 @@ export default function BlocksPage() {
   const [checkoutErrors, setCheckoutErrors] = useState<CheckoutErrors>({});
   const [checkoutNotice, setCheckoutNotice] = useState("");
 
+  // Mirrors the matching in `getProducts` so the demo counter follows the
+  // controls. The demo reads sample data directly; the storefront uses the API.
+  const resultCount = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    const categoryId =
+      categorySlug === ""
+        ? undefined
+        : categories.find((item) => item.slug === categorySlug)?.id;
+
+    return products.filter((product) => {
+      if (categoryId !== undefined && product.categoryId !== categoryId) {
+        return false;
+      }
+      if (term === "") {
+        return true;
+      }
+      return (
+        product.name.toLowerCase().includes(term) ||
+        product.description.toLowerCase().includes(term) ||
+        (product.tags?.some((tag) => tag.toLowerCase().includes(term)) ??
+          false)
+      );
+    }).length;
+  }, [search, categorySlug]);
+
   function handleCheckoutSubmit(
     event: FormEvent<HTMLFormElement>,
   ): void {
     event.preventDefault();
     const nextErrors = validateCheckout(checkoutValues);
     setCheckoutErrors(nextErrors);
+
+    const firstError = (
+      Object.keys(nextErrors) as (keyof CheckoutValues)[]
+    )[0];
+    if (firstError !== undefined) {
+      document.getElementById(`checkout-${firstError}`)?.focus();
+      setCheckoutNotice("");
+      return;
+    }
+
     setCheckoutNotice(
-      Object.keys(nextErrors).length === 0
-        ? "Demo only: validation passed. No order was created and card values are not stored."
-        : "",
+      "Demo only: validation passed. No order was created and card values are not stored.",
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">
+        <h1 className="text-page-title font-semibold tracking-tight">
           Block library
         </h1>
         <p className="mt-2 text-muted-foreground">
@@ -170,7 +203,7 @@ export default function BlocksPage() {
             sort={sort}
             categories={categories}
             categoriesLoading={false}
-            resultCount={products.length}
+            resultCount={resultCount}
             onSearchChange={setSearch}
             onCategoryChange={setCategorySlug}
             onSortChange={(value) => {

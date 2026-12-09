@@ -1,6 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -36,12 +36,29 @@ function NavItem({ to, children, onNavigate, className }: NavItemProps) {
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { itemCount } = useCart();
   const closeMenu = () => setIsMenuOpen(false);
 
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent): void {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={closeMenu}
@@ -82,6 +99,7 @@ export function SiteHeader() {
           </Button>
 
           <Button
+            ref={menuButtonRef}
             variant="ghost"
             size="icon"
             className="size-11 md:hidden"
@@ -100,7 +118,7 @@ export function SiteHeader() {
       </div>
 
       <div id="mobile-menu" hidden={!isMenuOpen} className="border-t md:hidden">
-        <nav aria-label="Mobile" className="mx-auto w-full max-w-6xl px-4 py-2">
+        <nav aria-label="Mobile" className="mx-auto w-full max-w-6xl px-4 py-2 sm:px-6 lg:px-8">
           <ul className="flex flex-col">
             <li>
               <NavItem to="/" onNavigate={closeMenu} className="flex">

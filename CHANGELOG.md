@@ -9,11 +9,40 @@ All notable changes to this project are documented in this file.
 - `ai-kit/` with portable context, working rules, prompts and templates for
   continuing the project with an AI agent.
 - README section for the AI kit and its place in the project structure.
+- `src/lib/api/dummyjson-products.json`: a snapshot of 194 DummyJSON products
+  and 24 categories, kept as local sample data. Remote image URLs were replaced
+  with `[FOTO: ...]` markers because their licence for commercial use is
+  unverified. The file is not imported yet, so it does not affect the bundle.
+- Removed the unused `src/lib/api/fakestore-data.json`, which was the
+  FakeStoreAPI OpenAPI description rather than product data. A copy lives in the
+  system temp folder for reference.
 
 ### Changed
 
 - Excluded `ai-kit/` from Tailwind content scanning so prompts and docs do not
   generate unused utility classes.
+- Block library review fixes: `ProductFilters` and `OrderSummary` now derive
+  their ids from `useId`, and `CheckoutForm` accepts an `idPrefix` so several
+  instances can share a page.
+- The `/blocks` demo counts results from the current filters and focuses the
+  first invalid checkout field, matching the storefront checkout.
+- The orders table mobile card shows the customer email and the status badges
+  announce their label to screen readers.
+- `docs/blocks.md` documents `idPrefix`, multiple instances and the real table
+  behaviour.
+- Responsive pass, step 1: page gutters scale at `sm` and `lg`, the admin
+  section uses a wider container, the product grid shows three columns from
+  `md`, and the product detail page switches to two columns from `md`.
+- Responsive pass, step 2: fluid `clamp()` type tokens (`text-display`,
+  `text-page-title`, `text-section`) applied to the hero, page titles and
+  section headings.
+- Blocks now use container queries: `ProductGrid` picks 2, 3 or 4 columns from
+  the grid width instead of the viewport, and `ProductCard` tightens its
+  padding in very narrow containers. The table-to-cards threshold stays at
+  `md`, where it will probably be read anyway.
+- Responsive pass, step 4: cart and checkout show the order summary beside the
+  content from `md` and keep it sticky; the mobile menu closes with Escape and
+  returns focus to its toggle.
 
 ## 0.4.0 — 2026-12-06
 

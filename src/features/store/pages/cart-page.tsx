@@ -17,8 +17,8 @@ export function CartPage() {
 
   if (state.items.length === 0) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
-        <h1 className="text-3xl font-semibold tracking-tight">Cart</h1>
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+        <h1 className="text-page-title font-semibold tracking-tight">Cart</h1>
         <div className="mt-8">
           <StateMessage
             title="Your cart is empty"
@@ -35,15 +35,15 @@ export function CartPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight">Cart</h1>
+        <h1 className="text-page-title font-semibold tracking-tight">Cart</h1>
         <p className="mt-2 text-muted-foreground">
           {itemCount} {itemCount === 1 ? "item" : "items"} in your cart.
         </p>
       </header>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
+      <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_360px]">
         <section aria-label="Cart items">
           <ul>
             {state.items.map((item) => (
@@ -68,7 +68,7 @@ export function CartPage() {
           </Button>
         </section>
 
-        <div className="lg:sticky lg:top-20 lg:self-start">
+        <div className="md:sticky md:top-20 md:self-start">
           <OrderSummary items={state.items}>
             <Button asChild size="lg" className="h-11 w-full">
               <Link to="/checkout">Proceed to checkout</Link>

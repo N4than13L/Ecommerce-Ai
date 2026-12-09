@@ -27,7 +27,7 @@ export function ProductDetailPage() {
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:px-8">
         <Skeleton className="aspect-square w-full rounded-xl" />
         <div className="space-y-4">
           <Skeleton className="h-9 w-3/4" />
@@ -41,7 +41,7 @@ export function ProductDetailPage() {
 
   if (state.status === "error") {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <StateMessage
           tone="error"
           titleAs="h1"
@@ -64,7 +64,7 @@ export function ProductDetailPage() {
 
   if (product === null) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <StateMessage
           titleAs="h1"
           title="Product not found"
@@ -81,7 +81,7 @@ export function ProductDetailPage() {
 
   if (product.variants.length === 0) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <StateMessage
           titleAs="h1"
           title="Product unavailable"
@@ -131,7 +131,7 @@ function ProductDetail({ product }: { product: Product }) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <Link
         to="/products"
         className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -139,7 +139,7 @@ function ProductDetail({ product }: { product: Product }) {
         ← Back to products
       </Link>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+      <div className="mt-6 grid gap-8 md:grid-cols-2">
         <ProductImage
           alt={`[FOTO: ${product.name}]`}
           label={product.images[0] ?? "[FOTO: product]"}
@@ -148,7 +148,7 @@ function ProductDetail({ product }: { product: Product }) {
 
         <div className="space-y-6">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-balance">
+            <h1 className="text-page-title font-semibold tracking-tight text-balance">
               {product.name}
             </h1>
             <p className="mt-3 text-muted-foreground">{product.description}</p>

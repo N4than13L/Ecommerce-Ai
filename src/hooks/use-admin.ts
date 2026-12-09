@@ -11,11 +11,7 @@ import {
   type AdminOrder,
   type AdminProduct,
 } from "@/lib/api/admin";
-import type {
-  CustomerSummary,
-  InventoryItem,
-  SalesSummary,
-} from "@/lib/admin";
+import type { CustomerSummary, InventoryItem, SalesSummary } from "@/lib/admin";
 
 export function useSalesSummary(reloadKey = 0): AsyncState<SalesSummary> {
   const load = useCallback(
@@ -56,13 +52,19 @@ export function useAdminProducts(
 export function useInventory(
   reloadKey = 0,
 ): AsyncState<readonly InventoryItem[]> {
-  const load = useCallback((signal: AbortSignal) => getInventory({ signal }), []);
+  const load = useCallback(
+    (signal: AbortSignal) => getInventory({ signal }),
+    [],
+  );
   return useAsync(`admin:inventory:${reloadKey}`, load);
 }
 
 export function useCustomers(
   reloadKey = 0,
 ): AsyncState<readonly CustomerSummary[]> {
-  const load = useCallback((signal: AbortSignal) => getCustomers({ signal }), []);
+  const load = useCallback(
+    (signal: AbortSignal) => getCustomers({ signal }),
+    [],
+  );
   return useAsync(`admin:customers:${reloadKey}`, load);
 }

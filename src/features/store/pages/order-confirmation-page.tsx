@@ -25,7 +25,7 @@ export function OrderConfirmationPage() {
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto w-full max-w-4xl space-y-4 px-4 py-12">
+      <div className="mx-auto w-full max-w-4xl space-y-4 px-4 py-12 sm:px-6 lg:px-8">
         <Skeleton className="h-32 w-full rounded-xl" />
         <Skeleton className="h-48 w-full rounded-xl" />
       </div>
@@ -34,7 +34,7 @@ export function OrderConfirmationPage() {
 
   if (state.status === "error") {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <StateMessage
           tone="error"
           titleAs="h1"
@@ -57,7 +57,7 @@ export function OrderConfirmationPage() {
 
   if (order === null) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <StateMessage
           titleAs="h1"
           title="Order not found"
@@ -73,12 +73,12 @@ export function OrderConfirmationPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-12">
+    <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="rounded-xl border bg-muted/40 p-6">
         <p className="text-sm font-medium text-muted-foreground">
           Demo order confirmed
         </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+        <h1 className="mt-2 text-page-title font-semibold tracking-tight">
           Thank you for your demo order
         </h1>
         <p className="mt-2 text-muted-foreground">

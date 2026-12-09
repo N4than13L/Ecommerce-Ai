@@ -46,9 +46,9 @@ export function ProductListPage() {
     productsState.status === "success" ? productsState.data.length : null;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">Products</h1>
+        <h1 className="text-page-title font-semibold tracking-tight">Products</h1>
         <p className="mt-2 text-muted-foreground">
           Sample catalog. Use the filters to explore categories, prices and
           names.

@@ -16,7 +16,7 @@ import AdminProductsPage from "./pages/admin-products-page";
  */
 export default function AdminSection() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
         <AdminNav />
         <div className="mt-6 min-w-0 lg:mt-0">

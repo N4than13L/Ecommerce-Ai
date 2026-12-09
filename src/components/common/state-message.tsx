@@ -35,7 +35,7 @@ export function StateMessage({
       <Heading
         className={cn(
           "font-semibold",
-          titleAs === "h1" ? "text-2xl" : "text-lg",
+          titleAs === "h1" ? "text-page-title" : "text-lg",
         )}
       >
         {title}

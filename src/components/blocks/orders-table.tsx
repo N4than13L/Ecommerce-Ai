@@ -48,6 +48,7 @@ const PAYMENT_STATUS_VARIANTS: Record<PaymentStatus, BadgeVariant> = {
 function OrderStatusBadge({ status }: { status: OrderStatus }) {
   return (
     <Badge variant={ORDER_STATUS_VARIANTS[status]} className="capitalize">
+      <span className="sr-only">Order status: </span>
       {status}
     </Badge>
   );
@@ -154,6 +155,11 @@ export function OrdersTable({
               </p>
             </div>
             <p className="mt-1 text-sm">{order.customerName}</p>
+            {order.customerEmail !== undefined ? (
+              <p className="text-xs break-all text-muted-foreground">
+                {order.customerEmail}
+              </p>
+            ) : null}
             <p className="text-xs text-muted-foreground">
               {formatShortDate(order.createdAt)} · {itemCount(order)}{" "}
               {itemCount(order) === 1 ? "item" : "items"}

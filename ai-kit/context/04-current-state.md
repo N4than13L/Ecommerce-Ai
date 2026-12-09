@@ -98,23 +98,30 @@ accessibility notes.
 - Checkout: simulated; card fields are sample-only and excluded from the order
   payload.
 - Admin: sample-only and not protected by authentication or authorization.
+- Responsive pass, step 1: page gutters grow with `px-4 sm:px-6 lg:px-8`, the
+  admin section uses `max-w-7xl`, the product grid shows three columns from
+  `md`, and the product detail page switches to two columns from `md`.
+- Responsive pass, step 2: page headings use fluid `clamp()` tokens in
+  `src/index.css` (`text-display` for the hero, `text-page-title` for h1s,
+  `text-section` for section h2s). Blocks keep their fixed small scale.
+- Responsive pass, step 3: `ProductGrid` and `ProductCard` use container
+  queries, so they adapt to their own width rather than the viewport. Table
+  thresholds stay at `md`; changing them to `lg` is a pending design decision.
+- Responsive pass, step 4: cart and checkout use a two-column layout with a
+  sticky order summary from `md` up (300 px sidebar, 360 px at `lg`). The
+  mobile menu closes with Escape and returns focus to its toggle.
 
 ## Pending review findings
 
-These came from the Phase 4 block review. The user said "not for now", so do not
-apply them unless they ask.
+These came from the Phase 4 block review. The reuse, demo, orders-table and
+documentation fixes were applied in a later pass. The items below are still
+open and need a decision, so do not apply them unless the user asks.
 
 | Priority | Finding | Where |
 | --- | --- | --- |
-| Medium | Fixed IDs would collide if a block is used twice. Use `useId` for filters and order summary. | `product-filters.tsx`, `order-summary.tsx` |
-| Medium | The `/blocks` filter demo passes a static `resultCount`; typing does not change the count. | `features/showcase/blocks-page.tsx` |
-| Medium | `docs/blocks.md` says the demo focuses the first invalid checkout field, but the demo does not. Fix one or the other. | `docs/blocks.md`, `blocks-page.tsx` |
-| Low | The orders table mobile card omits the customer email shown on desktop. | `orders-table.tsx` |
-| Low | The order-status badge has no `sr-only` "Order status:" prefix, unlike the payment badge. | `orders-table.tsx` |
-| Low | Edge cases: a product with no variants shows `$0.00`; an empty order summary would show $5.99 shipping. | `product-card.tsx`, `order-summary.tsx` |
+| Low | A product with no variants shows `$0.00`; an empty order summary would show $5.99 shipping. | `product-card.tsx`, `order-summary.tsx` |
 | Low | The blocks demo imports `src/data` directly instead of using the API layer. | `blocks-page.tsx` |
 | Low | The home hero still says "Phase 2 · Storefront". | `home-page.tsx` |
-| Low | `CheckoutForm` uses a fixed `checkout-` ID prefix, so two forms on one page would collide. | `checkout-form.tsx` |
 
 ## Known limitations and risks
 
@@ -127,6 +134,11 @@ apply them unless they ask.
 - No product, inventory or customer editing; no refunds or stock changes.
 - No test runner and no automated tests.
 - No real images: placeholders such as `[FOTO: product]` are intentional.
+- `src/lib/api/dummyjson-products.json` is a local snapshot of DummyJSON sample
+  data (194 products, 24 categories). It is not imported anywhere yet, so the
+  app still reads from `src/data` through the API layer. Its `images` and
+  `thumbnail` fields hold `[FOTO: ...]` markers, not the original CDN URLs, so
+  no unlicensed artwork ships with the starter.
 - No final brand copy, logo or palette.
 - The starter makes no claim about tax, legal or payment-security compliance.
 
@@ -159,9 +171,11 @@ still hold.
 The user has not requested Phase 5. Wait for direction. Reasonable options, only
 if the user asks:
 
-1. Apply the pending review fixes above.
-2. Add documentation for connecting a real backend and payment gateway.
-3. Add tests for money and cart logic after the user approves a test runner.
-4. Protect the admin section with real authentication on a backend.
+1. Decide the two remaining block edge cases: empty stock on `ProductCard` and
+   an empty `OrderSummary`.
+2. Point the `/blocks` demo at the API layer instead of `src/data`.
+3. Add documentation for connecting a real backend and payment gateway.
+4. Add tests for money and cart logic after the user approves a test runner.
+5. Protect the admin section with real authentication on a backend.
 
 Do not pick one of these on your own.

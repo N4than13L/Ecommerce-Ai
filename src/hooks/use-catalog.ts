@@ -41,7 +41,10 @@ export function useProducts(
       ),
     [search, categorySlug, sort],
   );
-  return useAsync(`products:${search}|${categorySlug}|${sort}|${reloadKey}`, load);
+  return useAsync(
+    `products:${search}|${categorySlug}|${sort}|${reloadKey}`,
+    load,
+  );
 }
 
 export function useFeaturedProducts(

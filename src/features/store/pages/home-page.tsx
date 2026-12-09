@@ -24,7 +24,7 @@ export function HomePage() {
   const featuredState = useFeaturedProducts(4, featuredReload);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-16">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <section
         aria-labelledby="home-heading"
         className="grid gap-8 lg:grid-cols-2 lg:items-center"
@@ -35,7 +35,7 @@ export function HomePage() {
           </p>
           <h1
             id="home-heading"
-            className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+            className="mt-3 text-display font-semibold tracking-tight text-balance"
           >
             [HEADLINE]
           </h1>
@@ -58,7 +58,7 @@ export function HomePage() {
       </section>
 
       <section aria-labelledby="categories-heading" className="mt-16">
-        <h2 id="categories-heading" className="text-2xl font-semibold">
+        <h2 id="categories-heading" className="text-section font-semibold">
           Shop by category
         </h2>
 
@@ -108,7 +108,7 @@ export function HomePage() {
 
       <section aria-labelledby="featured-heading" className="mt-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="featured-heading" className="text-2xl font-semibold">
+          <h2 id="featured-heading" className="text-section font-semibold">
             Featured products
           </h2>
           <Link

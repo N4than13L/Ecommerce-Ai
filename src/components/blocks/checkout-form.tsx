@@ -12,10 +12,11 @@ import type { CheckoutErrors, CheckoutValues } from "@/lib/checkout";
  * @/components/ui/button, @/lib/checkout (value and error types).
  *
  * Fully controlled: the parent owns the values, validation error messages,
- * submit status and the submit handler. Input ids are prefixed with
- * `checkout-` (for example `checkout-firstName`) so a page can focus the
- * first invalid field. Card fields are sample-only: never send or store
- * them. Validation lives outside the block (`validateCheckout`).
+ * submit status and the submit handler. Input ids use the `idPrefix` prop
+ * (default `checkout`), for example `checkout-firstName`, so a page can focus
+ * the first invalid field. Pass a different prefix to render two forms on the
+ * same page. Card fields are sample-only: never send or store them.
+ * Validation lives outside the block (`validateCheckout`).
  */
 export type CheckoutFormStatus = "idle" | "submitting" | "error";
 
@@ -75,6 +76,8 @@ interface CheckoutFormProps {
   errors: CheckoutErrors;
   status: CheckoutFormStatus;
   submitError?: string;
+  /** Prefix for the field ids. Defaults to `checkout`. */
+  idPrefix?: string;
   onFieldChange: (field: keyof CheckoutValues, value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }
@@ -84,6 +87,7 @@ export function CheckoutForm({
   errors,
   status,
   submitError,
+  idPrefix = "checkout",
   onFieldChange,
   onSubmit,
 }: CheckoutFormProps) {
@@ -99,7 +103,7 @@ export function CheckoutForm({
         <legend className="text-lg font-semibold">Contact</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <CheckoutField
-            id="checkout-firstName"
+            id={`${idPrefix}-firstName`}
             label="First name"
             value={values.firstName}
             error={errors.firstName}
@@ -108,7 +112,7 @@ export function CheckoutForm({
             onChange={handleChange("firstName")}
           />
           <CheckoutField
-            id="checkout-lastName"
+            id={`${idPrefix}-lastName`}
             label="Last name"
             value={values.lastName}
             error={errors.lastName}
@@ -118,7 +122,7 @@ export function CheckoutForm({
           />
         </div>
         <CheckoutField
-          id="checkout-email"
+          id={`${idPrefix}-email`}
           label="Email"
           type="email"
           value={values.email}
@@ -133,7 +137,7 @@ export function CheckoutForm({
       <fieldset className="space-y-4">
         <legend className="text-lg font-semibold">Shipping address</legend>
         <CheckoutField
-          id="checkout-line1"
+          id={`${idPrefix}-line1`}
           label="Street address"
           value={values.line1}
           error={errors.line1}
@@ -142,7 +146,7 @@ export function CheckoutForm({
           onChange={handleChange("line1")}
         />
         <CheckoutField
-          id="checkout-line2"
+          id={`${idPrefix}-line2`}
           label="Apartment, suite, etc. (optional)"
           value={values.line2}
           autoComplete="address-line2"
@@ -150,7 +154,7 @@ export function CheckoutForm({
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <CheckoutField
-            id="checkout-city"
+            id={`${idPrefix}-city`}
             label="City"
             value={values.city}
             error={errors.city}
@@ -159,7 +163,7 @@ export function CheckoutForm({
             onChange={handleChange("city")}
           />
           <CheckoutField
-            id="checkout-region"
+            id={`${idPrefix}-region`}
             label="State / region (optional)"
             value={values.region}
             autoComplete="address-level1"
@@ -168,7 +172,7 @@ export function CheckoutForm({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <CheckoutField
-            id="checkout-postalCode"
+            id={`${idPrefix}-postalCode`}
             label="Postal code"
             value={values.postalCode}
             error={errors.postalCode}
@@ -177,7 +181,7 @@ export function CheckoutForm({
             onChange={handleChange("postalCode")}
           />
           <CheckoutField
-            id="checkout-country"
+            id={`${idPrefix}-country`}
             label="Country"
             value={values.country}
             error={errors.country}
@@ -203,7 +207,7 @@ export function CheckoutForm({
         </div>
 
         <CheckoutField
-          id="checkout-cardNumber"
+          id={`${idPrefix}-cardNumber`}
           label="Card number (sample)"
           value={values.cardNumber}
           error={errors.cardNumber}
@@ -215,7 +219,7 @@ export function CheckoutForm({
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <CheckoutField
-            id="checkout-cardExpiry"
+            id={`${idPrefix}-cardExpiry`}
             label="Expiry (sample, MM/YY)"
             value={values.cardExpiry}
             error={errors.cardExpiry}
@@ -226,7 +230,7 @@ export function CheckoutForm({
             onChange={handleChange("cardExpiry")}
           />
           <CheckoutField
-            id="checkout-cardCvc"
+            id={`${idPrefix}-cardCvc`}
             label="CVC (sample)"
             value={values.cardCvc}
             error={errors.cardCvc}
