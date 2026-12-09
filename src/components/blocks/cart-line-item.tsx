@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -6,13 +7,15 @@ import { formatMoney, multiplyMoney } from "@/lib/money";
 import type { CartItem } from "@/types";
 
 /**
- * CartLineItem — one cart row with image placeholder, quantity and total.
+ * CartLineItem — one cart row with image, quantity and total.
  *
- * Dependencies: lucide-react, react-router-dom, @/components/ui/button,
- * @/lib/money, @/types. Controlled: the parent owns the quantity and removal
- * logic. The image and stepper are inlined on purpose so this file can be
- * copied without importing other blocks. It links to `/product/:slug`;
- * replace the `Link` with an `<a>` if you do not use React Router.
+ * Dependencies: react, lucide-react, react-router-dom,
+ * @/components/ui/button, @/lib/money, @/types. Controlled: the parent owns
+ * the quantity and removal logic. The image and stepper are inlined on purpose
+ * so this file can be copied without importing other blocks. It links to
+ * `/product/:slug`; replace the `Link` with an `<a>` if you do not use React
+ * Router. The image is rendered when it is an `http(s)` URL and replaced by a
+ * `[FOTO: ...]` marker otherwise or if it fails to load.
  */
 interface CartLineItemProps {
   item: CartItem;
@@ -29,17 +32,36 @@ export function CartLineItem({
   min = 1,
   max = 99,
 }: CartLineItemProps) {
-  const imageLabel = item.image ?? "[FOTO: product]";
+  const [imageFailed, setImageFailed] = useState(false);
+  const image = item.image;
+  const isRemoteImage = image !== undefined && /^https?:\/\//.test(image);
+  const imageUrl = isRemoteImage && !imageFailed ? image : undefined;
+  const markerLabel = isRemoteImage
+    ? `[FOTO: ${item.name}]`
+    : (image ?? "[FOTO: product]");
 
   return (
     <li className="flex flex-col gap-4 border-b py-4 sm:flex-row sm:items-center">
-      <div
-        role="img"
-        aria-label={`[FOTO: ${item.name}]`}
-        className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-muted p-2 text-center text-xs text-muted-foreground"
-      >
-        {imageLabel}
-      </div>
+      {imageUrl === undefined ? (
+        <div
+          role="img"
+          aria-label={`[FOTO: ${item.name}]`}
+          className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-muted p-2 text-center text-xs text-muted-foreground"
+        >
+          {markerLabel}
+        </div>
+      ) : (
+        <img
+          src={imageUrl}
+          alt={item.name}
+          width={80}
+          height={80}
+          loading="lazy"
+          decoding="async"
+          className="h-20 w-20 shrink-0 rounded-md bg-muted object-cover"
+          onError={() => setImageFailed(true)}
+        />
+      )}
 
       <div className="flex flex-1 flex-col gap-1">
         <Link

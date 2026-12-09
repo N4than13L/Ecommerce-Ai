@@ -141,8 +141,9 @@ function ProductDetail({ product }: { product: Product }) {
 
       <div className="mt-6 grid gap-8 md:grid-cols-2">
         <ProductImage
-          alt={`[FOTO: ${product.name}]`}
-          label={product.images[0] ?? "[FOTO: product]"}
+          alt={product.name}
+          label={`[FOTO: ${product.name}]`}
+          src={product.images[0]}
           className="aspect-square w-full rounded-xl border border-dashed"
         />
 

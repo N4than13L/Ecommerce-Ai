@@ -10,15 +10,25 @@ All notable changes to this project are documented in this file.
   continuing the project with an AI agent.
 - README section for the AI kit and its place in the project structure.
 - `src/lib/api/dummyjson-products.json`: a snapshot of 194 DummyJSON products
-  and 24 categories, kept as local sample data. Remote image URLs were replaced
-  with `[FOTO: ...]` markers because their licence for commercial use is
-  unverified. The file is not imported yet, so it does not affect the bundle.
+  and 24 categories, kept as local sample data. It is loaded as its own chunk,
+  so it does not grow the initial bundle.
+- `.env.development` with `VITE_CATALOG_SOURCE=remote`: `npm run dev` talks to
+  the live sample API, while production builds keep using the bundled snapshot.
 - Removed the unused `src/lib/api/fakestore-data.json`, which was the
   FakeStoreAPI OpenAPI description rather than product data. A copy lives in the
   system temp folder for reference.
 
-### Changed
-
+- Removed the unused `src/lib/api/fakestore-data.json`, which was the
+  FakeStoreAPI OpenAPI description rather than product data. A copy lives in the
+  system temp folder for reference.
+- Storefront catalog now comes from `src/lib/api/catalog`, an adapter over
+  DummyJSON. Prices are converted to integer cents, each product gets one
+  `Standard` variant, `featured` is derived from the rating and the catalog is
+  fetched once and shared. `VITE_CATALOG_SOURCE=remote` uses the live API with
+  an eight-second timeout and falls back to the bundled snapshot.
+- `ProductCard`, `ProductImage` and `CartLineItem` render product photos with
+  `loading="lazy"` and fall back to the `[FOTO: ...]` marker when the image is
+  missing or fails.
 - Excluded `ai-kit/` from Tailwind content scanning so prompts and docs do not
   generate unused utility classes.
 - Block library review fixes: `ProductFilters` and `OrderSummary` now derive

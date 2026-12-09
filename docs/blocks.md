@@ -39,6 +39,11 @@ is lazy-loaded and linked from the footer.
 to `/product/:slug`. If your app does not use React Router, replace `Link` with
 an `<a href>`.
 
+Both, and `src/features/store/components/product-image.tsx`, render an `<img>`
+when the first image is an `http(s)` URL: `loading="lazy"`, `decoding="async"`,
+explicit size and `object-cover`, with an `onError` fallback to the
+`[FOTO: ...]` marker. Any other string is treated as a marker and skipped.
+
 `product-grid.tsx` is layout only. Compose it with the cards:
 
 ```tsx

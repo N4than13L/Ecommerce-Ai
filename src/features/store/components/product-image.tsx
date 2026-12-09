@@ -1,26 +1,55 @@
+import { useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 interface ProductImageProps {
   alt: string;
   label?: string;
+  /** Image URL. Falls back to the label marker when missing or broken. */
+  src?: string;
   className?: string;
 }
 
 /**
- * Placeholder for product photography. Replace it with an optimized <img>
- * (width, height, loading="lazy" and a real alt) when you add real images.
+ * Product photography with a marker fallback. The image loads lazily and
+ * keeps a stable aspect ratio through the caller's classes.
  */
-export function ProductImage({ alt, label, className }: ProductImageProps) {
+export function ProductImage({
+  alt,
+  label,
+  src,
+  className,
+}: ProductImageProps) {
+  const [failed, setFailed] = useState(false);
+  const imageUrl =
+    src !== undefined && /^https?:\/\//.test(src) && !failed ? src : undefined;
+  const marker =
+    label !== undefined && !/^https?:\/\//.test(label)
+      ? label
+      : "[FOTO: product]";
+
   return (
     <div
-      role="img"
-      aria-label={alt}
       className={cn(
-        "flex items-center justify-center bg-muted p-4 text-center text-sm text-muted-foreground",
+        "relative flex items-center justify-center overflow-hidden bg-muted",
         className,
+        imageUrl === undefined
+          ? "p-4 text-center text-sm text-muted-foreground"
+          : "border-0",
       )}
     >
-      {label ?? "[FOTO: product]"}
+      {imageUrl === undefined ? (
+        marker
+      ) : (
+        <img
+          src={imageUrl}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      )}
     </div>
   );
 }

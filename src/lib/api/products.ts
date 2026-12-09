@@ -1,8 +1,7 @@
-import { categories } from "@/data/categories";
-import { products } from "@/data/products";
 import { getStartingPrice } from "@/lib/product";
 import type { Category, Product } from "@/types";
 
+import { loadCatalog } from "./catalog/source";
 import { wait, type ApiOptions } from "./client";
 
 export type ProductSort = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -25,23 +24,25 @@ export function isProductSort(value: string | null): value is ProductSort {
 export async function getCategories(
   options: ApiOptions = {},
 ): Promise<readonly Category[]> {
+  const catalog = await loadCatalog();
   await wait(200, options.signal);
-  return categories;
+  return catalog.categories;
 }
 
 export async function getProducts(
   filters: ProductFilters = {},
   options: ApiOptions = {},
 ): Promise<readonly Product[]> {
+  const catalog = await loadCatalog();
   await wait(350, options.signal);
 
   const search = filters.search?.trim().toLowerCase() ?? "";
   const category =
     filters.categorySlug === undefined
       ? undefined
-      : categories.find((item) => item.slug === filters.categorySlug);
+      : catalog.categories.find((item) => item.slug === filters.categorySlug);
 
-  const filtered = products.filter((product) => {
+  const filtered = catalog.products.filter((product) => {
     if (category !== undefined && product.categoryId !== category.id) {
       return false;
     }
@@ -84,8 +85,9 @@ export async function getFeaturedProducts(
   limit = 4,
   options: ApiOptions = {},
 ): Promise<readonly Product[]> {
+  const catalog = await loadCatalog();
   await wait(300, options.signal);
-  return products
+  return catalog.products
     .filter((product) => product.featured === true)
     .slice(0, limit);
 }
@@ -94,6 +96,7 @@ export async function getProductBySlug(
   slug: string,
   options: ApiOptions = {},
 ): Promise<Product | null> {
+  const catalog = await loadCatalog();
   await wait(250, options.signal);
-  return products.find((product) => product.slug === slug) ?? null;
+  return catalog.products.find((product) => product.slug === slug) ?? null;
 }

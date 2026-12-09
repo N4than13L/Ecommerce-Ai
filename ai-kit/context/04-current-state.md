@@ -1,6 +1,6 @@
 # Current state
 
-Snapshot: 2026-12-07. Project version: `0.4.0`.
+Snapshot: 2026-12-09. Project version: `0.4.0`.
 
 This file is the fastest way to resume work. Update it whenever a phase,
 decision or pending item changes.
@@ -25,6 +25,11 @@ decision or pending item changes.
   add-to-cart.
 - Cart with `useReducer` + context and validated `localStorage` persistence.
 - Simulated checkout with validation, order summary and confirmation.
+- Catalog from a fake API: `src/lib/api/catalog` maps DummyJSON to the domain
+  types, caches it in memory and switches between the bundled snapshot
+  (`sample`, default) and the live API (`remote`) with a fallback.
+- Product photos are rendered from the API with lazy loading and a `[FOTO: ...]`
+  fallback.
 - Cart changes announced to screen readers.
 - Loading, empty and error states with retry actions.
 
@@ -110,6 +115,15 @@ accessibility notes.
 - Responsive pass, step 4: cart and checkout use a two-column layout with a
   sticky order summary from `md` up (300 px sidebar, 360 px at `lg`). The
   mobile menu closes with Escape and returns focus to its toggle.
+- Catalog source: `VITE_CATALOG_SOURCE` chooses `sample` (bundled DummyJSON
+  snapshot, default) or `remote` (live API, 8 s timeout, snapshot fallback).
+  The catalog is mapped, cached and shared in `src/lib/api/catalog`.
+- `.env.development` sets `remote`, so `npm run dev` uses the live API. Builds
+  ignore it: a production build defaults to `sample` and needs no third party.
+  `.env.local` can override either mode per machine.
+- Product images are shown when the first image is an `http(s)` URL, with
+  `loading="lazy"` and a marker fallback. Sample photos come from DummyJSON's
+  CDN and are demo-only; the user approved using them for now.
 
 ## Pending review findings
 
@@ -133,33 +147,42 @@ open and need a decision, so do not apply them unless the user asks.
 - No pagination, sorting or bulk actions in admin.
 - No product, inventory or customer editing; no refunds or stock changes.
 - No test runner and no automated tests.
-- No real images: placeholders such as `[FOTO: product]` are intentional.
-- `src/lib/api/dummyjson-products.json` is a local snapshot of DummyJSON sample
-  data (194 products, 24 categories). It is not imported anywhere yet, so the
-  app still reads from `src/data` through the API layer. Its `images` and
-  `thumbnail` fields hold `[FOTO: ...]` markers, not the original CDN URLs, so
-  no unlicensed artwork ships with the starter.
+- Product photos come from the DummyJSON CDN and are demo content, not cleared
+  for commercial use. Replace them before shipping.
+- `src/lib/api/dummyjson-products.json` is a 136 kB snapshot of DummyJSON
+  (194 products, 24 categories). It is loaded as its own chunk when the sample
+  source is used, so it does not grow the initial bundle.
+- The admin panel still reads products from `src/data`, so its 8 products do
+  not match the 194 storefront products. Connecting admin to the same catalog
+  is the next step.
+- The remote source has no retry and no persistence: the catalog is cached in
+  memory for the session and falls back to the snapshot on failure.
 - No final brand copy, logo or palette.
 - The starter makes no claim about tax, legal or payment-security compliance.
 
 ## Last verification
 
-At the end of Phase 4:
+At the end of Phase 4 (catalog numbers updated after the fake-API pass):
 
 - `npm run lint`: no errors or warnings.
 - `npm run typecheck`: OK.
 - `npm run build`: OK.
-  - Storefront: about 354.9 kB (111.8 kB gzip).
+  - Storefront: about 354.4 kB (112.1 kB gzip).
+  - Sample catalog chunk: about 136.3 kB (23.8 kB gzip), loaded on demand.
   - Admin chunk: about 23.0 kB (5.4 kB gzip).
-  - Blocks demo chunk: about 5.5 kB (2.2 kB gzip).
-  - Shared stat-card chunk: about 8.4 kB (2.3 kB gzip).
-  - CSS: about 39.5 kB (7.5 kB gzip).
+  - Blocks demo chunk: about 5.9 kB (2.4 kB gzip).
+  - Shared chunk: about 14.0 kB (3.5 kB gzip).
+  - CSS: about 40.6 kB (7.8 kB gzip).
 - Lighthouse on `/blocks` and `/admin`: 100 in accessibility, best practices
   and SEO.
 - No console errors or warnings in the tested flows.
 - No horizontal overflow at 360, 768, 1024 and 1440 px.
 - End-to-end flow tested: home, product list, product detail, cart, checkout,
   confirmation.
+- Catalog tested with 194 products: search, category filter, sort, empty state,
+  detail page, add to cart and cart thumbnails.
+- Both sources tested: `remote` hits DummyJSON and shows 194 products; with the
+  API unreachable the app falls back to the snapshot without an error state.
 - Card values were confirmed absent from `localStorage` and `sessionStorage`.
 - Demo cart and `demo-order:*` keys were cleaned after testing.
 
@@ -174,8 +197,10 @@ if the user asks:
 1. Decide the two remaining block edge cases: empty stock on `ProductCard` and
    an empty `OrderSummary`.
 2. Point the `/blocks` demo at the API layer instead of `src/data`.
-3. Add documentation for connecting a real backend and payment gateway.
-4. Add tests for money and cart logic after the user approves a test runner.
-5. Protect the admin section with real authentication on a backend.
+3. Connect the admin catalog to the same API so its products match the store.
+4. Add pagination or a "load more" control to the product list (194 cards).
+5. Add documentation for connecting a real backend and payment gateway.
+6. Add tests for money and cart logic after the user approves a test runner.
+7. Protect the admin section with real authentication on a backend.
 
 Do not pick one of these on your own.
