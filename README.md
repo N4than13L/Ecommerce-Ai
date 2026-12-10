@@ -77,6 +77,10 @@ ai-kit/
 Routes: `/` (home), `/products` (filters are kept in the URL), `/product/:slug`,
 `/cart`, `/checkout` and `/order/:id` (order confirmation).
 
+- **Home:** hero with a demo photo and demo copy for the Cobalt Row brand,
+  category chips, eight featured products (best rated) and a four-product offers
+  row sorted by discount. Each section loads and fails on its own, with a retry
+  action.
 - **Money:** all values are integers in minor units. Format them with
   `formatMoney` from `src/lib/money.ts`; totals come from `calculateTotals`.
 - **Cart:** `useReducer` plus a context provider (`src/features/cart`). The
@@ -197,8 +201,9 @@ Sample content:
 
 Orders, customers and admin data live in `src/data` and are exposed through
 `src/lib/api`. Every function is asynchronous and typed (`getProducts`,
-`getProductBySlug`, `getCategories`, `createOrder`, `getOrderById`), so
-components do not import sample data directly. The admin panel uses
+`getProductBySlug`, `getCategories`, `getFeaturedProducts`,
+`getDiscountedProducts`, `createOrder`, `getOrderById`), so components do not
+import sample data directly. The admin panel uses
 `src/lib/api/admin.ts` (`getSalesSummary`, `getOrders`, `getAdminProducts`,
 `getInventory`, `getCustomers`), which joins the sample orders, customers and
 catalog. With real data, move that aggregation and the order

@@ -19,7 +19,8 @@ decision or pending item changes.
 
 ### Storefront
 
-- Home with categories and featured products.
+- Home with a hero (demo photo + Cobalt Row demo copy), category chips, eight
+  best-rated featured products and four offers sorted by discount.
 - Product listing with search, category and sort filters kept in the URL.
 - Product detail with variant selector, stock state, quantity stepper and
   add-to-cart.
@@ -124,18 +125,27 @@ accessibility notes.
 - Product images are shown when the first image is an `http(s)` URL, with
   `loading="lazy"` and a marker fallback. Sample photos come from DummyJSON's
   CDN and are demo-only; the user approved using them for now.
+- Demo brand: **Cobalt Row**, tagline "Modern basics, fair prices." The name is
+  a literal in the header, footer, page titles and `index.html`; there is no
+  shared constant, matching the starter's copy-paste design.
+- Home page (option B + C): the hero uses a demo product photo and placeholder
+  copy, featured products went from four to eight, and a new Offers row shows
+  the four biggest discounts. Offers are derived from `compareAtPrice` in
+  `src/lib/product.ts`, so no new sample data was added.
+- `ProductCard` has an optional `showDiscount` prop that crosses out the
+  original price with a screen-reader "Was ..." label; the offers row uses it.
 
 ## Pending review findings
 
 These came from the Phase 4 block review. The reuse, demo, orders-table and
-documentation fixes were applied in a later pass. The items below are still
-open and need a decision, so do not apply them unless the user asks.
+documentation fixes were applied in a later pass, and the hero badge was
+replaced by the Cobalt Row tagline. The items below are still open and
+need a decision, so do not apply them unless the user asks.
 
 | Priority | Finding | Where |
 | --- | --- | --- |
 | Low | A product with no variants shows `$0.00`; an empty order summary would show $5.99 shipping. | `product-card.tsx`, `order-summary.tsx` |
 | Low | The blocks demo imports `src/data` directly instead of using the API layer. | `blocks-page.tsx` |
-| Low | The home hero still says "Phase 2 · Storefront". | `home-page.tsx` |
 
 ## Known limitations and risks
 
@@ -148,7 +158,10 @@ open and need a decision, so do not apply them unless the user asks.
 - No product, inventory or customer editing; no refunds or stock changes.
 - No test runner and no automated tests.
 - Product photos come from the DummyJSON CDN and are demo content, not cleared
-  for commercial use. Replace them before shipping.
+  for commercial use. Replace them before shipping. This includes the home hero
+  photo.
+- Offers only appear for products whose cheapest variant has a
+  `compareAtPrice`; a catalog without sale prices shows the empty state.
 - `src/lib/api/dummyjson-products.json` is a 136 kB snapshot of DummyJSON
   (194 products, 24 categories). It is loaded as its own chunk when the sample
   source is used, so it does not grow the initial bundle.
@@ -157,7 +170,8 @@ open and need a decision, so do not apply them unless the user asks.
   is the next step.
 - The remote source has no retry and no persistence: the catalog is cached in
   memory for the session and falls back to the snapshot on failure.
-- No final brand copy, logo or palette.
+- Brand copy is demo content for **Cobalt Row**; there is no final logo, palette
+  or trademark check.
 - The starter makes no claim about tax, legal or payment-security compliance.
 
 ## Last verification
@@ -167,12 +181,12 @@ At the end of Phase 4 (catalog numbers updated after the fake-API pass):
 - `npm run lint`: no errors or warnings.
 - `npm run typecheck`: OK.
 - `npm run build`: OK.
-  - Storefront: about 354.4 kB (112.1 kB gzip).
+  - Storefront: about 356.8 kB (112.6 kB gzip).
   - Sample catalog chunk: about 136.3 kB (23.8 kB gzip), loaded on demand.
   - Admin chunk: about 23.0 kB (5.4 kB gzip).
   - Blocks demo chunk: about 5.9 kB (2.4 kB gzip).
   - Shared chunk: about 14.0 kB (3.5 kB gzip).
-  - CSS: about 40.6 kB (7.8 kB gzip).
+  - CSS: about 40.7 kB (7.8 kB gzip).
 - Lighthouse on `/blocks` and `/admin`: 100 in accessibility, best practices
   and SEO.
 - No console errors or warnings in the tested flows.
@@ -181,6 +195,9 @@ At the end of Phase 4 (catalog numbers updated after the fake-API pass):
   confirmation.
 - Catalog tested with 194 products: search, category filter, sort, empty state,
   detail page, add to cart and cart thumbnails.
+- Home tested with the remote source: hero photo loads, 8 featured cards and 4
+  offers with the original price crossed out and announced as "Was ..."; no
+  horizontal overflow at 360, 768, 1024 and 1440 px.
 - Both sources tested: `remote` hits DummyJSON and shows 194 products; with the
   API unreachable the app falls back to the snapshot without an error state.
 - Card values were confirmed absent from `localStorage` and `sessionStorage`.

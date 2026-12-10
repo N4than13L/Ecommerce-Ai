@@ -7,7 +7,7 @@ interface PageMeta {
 
 /** Fallback description used when a page does not provide its own. */
 const DEFAULT_DESCRIPTION =
-  "[META DESCRIPTION] Replace this text with the store description.";
+  "Cobalt Row is a demo storefront for modern tech, apparel and homeware at fair, transparent prices.";
 
 /** Updates the document title and description for the current page. */
 export function usePageMeta({ title, description }: PageMeta): void {

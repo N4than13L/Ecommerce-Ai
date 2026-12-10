@@ -13,7 +13,7 @@ is lazy-loaded and linked from the footer.
 
 | Block | File | Props |
 | --- | --- | --- |
-| Product card | `product-card.tsx` | `product: Product` |
+| Product card | `product-card.tsx` | `product: Product`, optional `showDiscount` |
 | Product grid | `product-grid.tsx` | `children` (one `<li>` per card) |
 | Product filters | `product-filters.tsx` | current values, categories and change callbacks |
 | Quantity stepper | `quantity-stepper.tsx` | `value`, `onChange`, optional `min`, `max`, `label` |
@@ -38,6 +38,12 @@ is lazy-loaded and linked from the footer.
 `product-card.tsx` and `cart-line-item.tsx` use React Router's `Link` to point
 to `/product/:slug`. If your app does not use React Router, replace `Link` with
 an `<a href>`.
+
+`ProductCard` shows the price of the cheapest variant. Pass `showDiscount` to
+cross out the original price when that variant has a `compareAtPrice` higher
+than its price; the crossed-out value is read as "Was ..." by screen readers.
+The helpers `getCompareAtPrice` and `getDiscountPercentage` live in
+`src/lib/product.ts` and are pure, so you can reuse them to sort or badge sales.
 
 Both, and `src/features/store/components/product-image.tsx`, render an `<img>`
 when the first image is an `http(s)` URL: `loading="lazy"`, `decoding="async"`,

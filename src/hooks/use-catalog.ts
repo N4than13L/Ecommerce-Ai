@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import { useAsync, type AsyncState } from "@/hooks/use-async";
 import {
   getCategories,
+  getDiscountedProducts,
   getFeaturedProducts,
   getProductBySlug,
   getProducts,
@@ -56,6 +57,17 @@ export function useFeaturedProducts(
     [limit],
   );
   return useAsync(`featured:${limit}:${reloadKey}`, load);
+}
+
+export function useDiscountedProducts(
+  limit = 4,
+  reloadKey = 0,
+): AsyncState<readonly Product[]> {
+  const load = useCallback(
+    (signal: AbortSignal) => getDiscountedProducts(limit, { signal }),
+    [limit],
+  );
+  return useAsync(`offers:${limit}:${reloadKey}`, load);
 }
 
 export function useProduct(

@@ -64,7 +64,7 @@ export function SiteHeader() {
           onClick={closeMenu}
           className="text-base font-semibold tracking-tight"
         >
-          [BRAND]
+          Cobalt Row
         </Link>
 
         <div className="flex items-center gap-1">

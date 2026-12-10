@@ -2,6 +2,7 @@ export { ApiError } from "./client";
 export type { ApiErrorCode, ApiOptions } from "./client";
 export {
   getCategories,
+  getDiscountedProducts,
   getFeaturedProducts,
   getProductBySlug,
   getProducts,

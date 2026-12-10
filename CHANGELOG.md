@@ -6,6 +6,19 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- Home page pass: hero now uses a demo product photo (with the `[FOTO: hero
+  image]` fallback), the "Phase 2 · Storefront" badge became the brand tagline,
+  featured products went from four to eight, and a new **Offers** section lists
+  the four biggest discounts.
+- Demo brand **Cobalt Row**: tagline, headline, intro and meta description on
+  the home page, and the name replaces `[BRAND]` in the header, footer, page
+  titles, `/blocks` and `index.html`.
+- `getDiscountedProducts` in `src/lib/api/products.ts` and
+  `useDiscountedProducts` in `src/hooks/use-catalog.ts`. Offers are derived from
+  `compareAtPrice`, so they work with either catalog source.
+- `getCompareAtPrice` and `getDiscountPercentage` in `src/lib/product.ts`, and a
+  `showDiscount` prop on `ProductCard` that crosses out the original price with
+  a screen-reader "Was ..." label.
 - `ai-kit/` with portable context, working rules, prompts and templates for
   continuing the project with an AI agent.
 - README section for the AI kit and its place in the project structure.
@@ -14,10 +27,6 @@ All notable changes to this project are documented in this file.
   so it does not grow the initial bundle.
 - `.env.development` with `VITE_CATALOG_SOURCE=remote`: `npm run dev` talks to
   the live sample API, while production builds keep using the bundled snapshot.
-- Removed the unused `src/lib/api/fakestore-data.json`, which was the
-  FakeStoreAPI OpenAPI description rather than product data. A copy lives in the
-  system temp folder for reference.
-
 - Removed the unused `src/lib/api/fakestore-data.json`, which was the
   FakeStoreAPI OpenAPI description rather than product data. A copy lives in the
   system temp folder for reference.
@@ -53,6 +62,12 @@ All notable changes to this project are documented in this file.
 - Responsive pass, step 4: cart and checkout show the order summary beside the
   content from `md` and keep it sticky; the mobile menu closes with Escape and
   returns focus to its toggle.
+
+### Fixed
+
+- The home featured empty state pointed to `src/data/products.ts`, which no
+  longer drives the storefront. It now explains that products are highlighted
+  automatically and offers a link to the full catalog.
 
 ## 0.4.0 — 2026-12-06
 

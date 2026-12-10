@@ -18,7 +18,7 @@ import {
 
 export function CheckoutPage() {
   usePageMeta({
-    title: "Checkout — [BRAND]",
+    title: "Checkout — Cobalt Row",
     description:
       "Simulated checkout for the sample store. No payment is processed.",
   });

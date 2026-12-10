@@ -33,7 +33,7 @@ const selectClassName =
 
 export default function AdminOrdersPage() {
   usePageMeta({
-    title: "Orders — Admin — [BRAND]",
+    title: "Orders — Admin — Cobalt Row",
     description: "Sample orders for the demo admin panel.",
   });
 

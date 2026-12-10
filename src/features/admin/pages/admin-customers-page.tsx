@@ -10,7 +10,7 @@ import { TableSkeleton } from "../components/table-skeleton";
 
 export default function AdminCustomersPage() {
   usePageMeta({
-    title: "Customers — Admin — [BRAND]",
+    title: "Customers — Admin — Cobalt Row",
     description: "Sample customers and their demo order totals.",
   });
 

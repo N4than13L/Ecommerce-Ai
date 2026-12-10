@@ -21,7 +21,7 @@ export function ProductDetailPage() {
   const product = state.status === "success" ? state.data : null;
 
   usePageMeta({
-    title: product === null ? "Product — [BRAND]" : `${product.name} — [BRAND]`,
+    title: product === null ? "Product — Cobalt Row" : `${product.name} — Cobalt Row`,
     description: product?.description,
   });
 

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney } from "@/lib/money";
 import {
+  getCompareAtPrice,
   getStartingPrice,
   hasMultipleVariants,
   isInStock,
@@ -21,14 +22,21 @@ import type { Product } from "@/types";
  * padding tightens when the card sits in a very narrow column.
  *
  * The first image is rendered when it is an `http(s)` URL; a `[FOTO: ...]`
- * marker is shown otherwise, and also if the image fails to load.
+ * marker is shown otherwise, and also if the image fails to load. Pass
+ * `showDiscount` to cross out the original price when the product is on sale.
  */
 interface ProductCardProps {
   product: Product;
+  /** Shows the original price, crossed out, when the product is on sale. */
+  showDiscount?: boolean;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({
+  product,
+  showDiscount = false,
+}: ProductCardProps) {
   const price = getStartingPrice(product);
+  const compareAtPrice = showDiscount ? getCompareAtPrice(product) : undefined;
   const inStock = isInStock(product);
   const [imageFailed, setImageFailed] = useState(false);
   const image = product.images[0];
@@ -69,10 +77,18 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="flex flex-1 flex-col gap-1 p-3 @min-[13rem]:p-4">
           <h3 className="leading-snug font-medium">{product.name}</h3>
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-            <p className="text-sm text-muted-foreground">
-              {hasMultipleVariants(product) ? "From " : ""}
-              {formatMoney(price)}
-            </p>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <p className="text-sm text-muted-foreground">
+                {hasMultipleVariants(product) ? "From " : ""}
+                {formatMoney(price)}
+              </p>
+              {compareAtPrice !== undefined ? (
+                <p className="text-xs text-muted-foreground line-through">
+                  <span className="sr-only">Was </span>
+                  {formatMoney(compareAtPrice)}
+                </p>
+              ) : null}
+            </div>
             {!inStock ? <Badge variant="secondary">Out of stock</Badge> : null}
           </div>
         </div>

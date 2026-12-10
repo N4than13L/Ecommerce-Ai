@@ -9,7 +9,7 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 
 export function CartPage() {
   usePageMeta({
-    title: "Cart — [BRAND]",
+    title: "Cart — Cobalt Row",
     description: "Review the items in your demo cart.",
   });
 

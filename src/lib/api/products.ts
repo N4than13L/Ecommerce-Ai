@@ -1,4 +1,8 @@
-import { getStartingPrice } from "@/lib/product";
+import {
+  getCompareAtPrice,
+  getDiscountPercentage,
+  getStartingPrice,
+} from "@/lib/product";
 import type { Category, Product } from "@/types";
 
 import { loadCatalog } from "./catalog/source";
@@ -99,4 +103,21 @@ export async function getProductBySlug(
   const catalog = await loadCatalog();
   await wait(250, options.signal);
   return catalog.products.find((product) => product.slug === slug) ?? null;
+}
+
+/** Products on sale, biggest discount first. Used by the home offers row. */
+export async function getDiscountedProducts(
+  limit = 4,
+  options: ApiOptions = {},
+): Promise<readonly Product[]> {
+  const catalog = await loadCatalog();
+  await wait(300, options.signal);
+
+  return catalog.products
+    .filter((product) => getCompareAtPrice(product) !== undefined)
+    .sort(
+      (a, b) =>
+        (getDiscountPercentage(b) ?? 0) - (getDiscountPercentage(a) ?? 0),
+    )
+    .slice(0, limit);
 }
