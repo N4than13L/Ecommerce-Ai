@@ -12,7 +12,7 @@ import { TableSkeleton } from "../components/table-skeleton";
 
 export default function AdminInventoryPage() {
   usePageMeta({
-    title: "Inventory — Admin — Cobalt Row",
+    title: "Inventory — Admin — Ochre Row",
     description: "Sample stock levels for the demo admin panel.",
   });
 

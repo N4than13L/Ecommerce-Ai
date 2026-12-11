@@ -14,7 +14,7 @@ import { TableSkeleton } from "../components/table-skeleton";
 
 export default function AdminDashboardPage() {
   usePageMeta({
-    title: "Sales overview — Admin — Cobalt Row",
+    title: "Sales overview — Admin — Ochre Row",
     description: "Sample sales summary for the demo admin panel.",
   });
 

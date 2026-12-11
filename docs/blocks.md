@@ -46,7 +46,8 @@ The helpers `getCompareAtPrice` and `getDiscountPercentage` live in
 `src/lib/product.ts` and are pure, so you can reuse them to sort or badge sales.
 
 Both, and `src/features/store/components/product-image.tsx`, render an `<img>`
-when the first image is an `http(s)` URL: `loading="lazy"`, `decoding="async"`,
+when the first image is an `http(s)` URL or a root-relative path such as
+`/images/products/tee-1.webp`: `loading="lazy"`, `decoding="async"`,
 explicit size and `object-cover`, with an `onError` fallback to the
 `[FOTO: ...]` marker. Any other string is treated as a marker and skipped.
 

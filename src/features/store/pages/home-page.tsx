@@ -16,17 +16,16 @@ import {
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 /**
- * Hero photo. Demo content from the sample catalog: replace it with your own
- * image, or clear the value to fall back to the `[FOTO: hero image]` marker.
+ * Hero photo. Add your own file at `public/images/hero.webp`; until it exists,
+ * the `[FOTO: hero image]` marker is shown (see docs/images.md).
  */
-const HERO_IMAGE =
-  "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp";
+const HERO_IMAGE = "/images/hero.webp";
 
 export function HomePage() {
   usePageMeta({
-    title: "Cobalt Row — Store",
+    title: "Ochre Row — Store",
     description:
-      "Cobalt Row is a demo storefront for modern tech, apparel and homeware at fair, transparent prices.",
+      "Ochre Row is a demo storefront for modern tech, apparel and homeware at fair, transparent prices.",
   });
 
   const [categoriesReload, setCategoriesReload] = useState(0);

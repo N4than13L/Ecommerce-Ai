@@ -19,7 +19,7 @@ export function OrderConfirmationPage() {
 
   usePageMeta({
     title:
-      order === null ? "Order — Cobalt Row" : `Order ${order.number} — Cobalt Row`,
+      order === null ? "Order — Ochre Row" : `Order ${order.number} — Ochre Row`,
     description: "Demo order confirmation. No payment was processed.",
   });
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
+import { isImageSource } from "@/lib/image";
 import { formatMoney } from "@/lib/money";
 import {
   getCompareAtPrice,
@@ -21,9 +22,10 @@ import type { Product } from "@/types";
  * React Router. It is also its own container-query context, so the inner
  * padding tightens when the card sits in a very narrow column.
  *
- * The first image is rendered when it is an `http(s)` URL; a `[FOTO: ...]`
- * marker is shown otherwise, and also if the image fails to load. Pass
- * `showDiscount` to cross out the original price when the product is on sale.
+ * The first image is rendered when it is an `http(s)` URL or a root-relative
+ * path served from `public/`; a `[FOTO: ...]` marker is shown otherwise, and
+ * also if the image fails to load. Pass `showDiscount` to cross out the
+ * original price when the product is on sale.
  */
 interface ProductCardProps {
   product: Product;
@@ -40,9 +42,9 @@ export function ProductCard({
   const inStock = isInStock(product);
   const [imageFailed, setImageFailed] = useState(false);
   const image = product.images[0];
-  const isRemoteImage = image !== undefined && /^https?:\/\//.test(image);
-  const imageUrl = isRemoteImage && !imageFailed ? image : undefined;
-  const markerLabel = isRemoteImage
+  const hasImage = isImageSource(image);
+  const imageUrl = hasImage && !imageFailed ? image : undefined;
+  const markerLabel = hasImage
     ? `[FOTO: ${product.name}]`
     : (image ?? "[FOTO: product]");
 

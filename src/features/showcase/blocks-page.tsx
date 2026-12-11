@@ -86,7 +86,7 @@ function DemoSection({
 
 export default function BlocksPage() {
   usePageMeta({
-    title: "Blocks — Cobalt Row",
+    title: "Blocks — Ochre Row",
     description:
       "Standalone e-commerce blocks: product card, grid, filters, cart, checkout and admin tables.",
   });

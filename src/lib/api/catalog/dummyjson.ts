@@ -1,3 +1,4 @@
+import { PRODUCT_IMAGE_OVERRIDES } from "@/data/product-images";
 import { STORE_CURRENCY } from "@/lib/store-config";
 import type { Category, Money, Product, Variant } from "@/types";
 
@@ -139,7 +140,7 @@ function mapProduct(product: DummyProduct): Product {
     name: product.title,
     description: product.description,
     categoryId: product.category,
-    images: product.images,
+    images: PRODUCT_IMAGE_OVERRIDES[product.id] ?? product.images,
     variants: [mapVariant(product)],
     tags: mapTags(product),
     featured: product.rating >= FEATURED_RATING,

@@ -13,7 +13,7 @@ import { isProductSort, type ProductSort } from "@/lib/api";
 
 export function ProductListPage() {
   usePageMeta({
-    title: "Products — Cobalt Row",
+    title: "Products — Ochre Row",
     description: "Browse the sample product catalog.",
   });
 

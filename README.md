@@ -37,6 +37,8 @@ Open the URL printed by Vite (by default `http://localhost:5173`).
 ## Project structure
 
 ```
+public/
+  images/               Your own photos, served from /images/...
 src/
   app/                  App shell and route definitions
   components/
@@ -66,6 +68,7 @@ src/
   types/                Domain types (money, products, cart, orders, customers)
 docs/
   blocks.md             How to copy and adapt a block
+  images.md             How to add your own photos
 ai-kit/
   context/              Project, rules, data model, state and quality context
   prompts/              Reusable prompts for AI sessions
@@ -77,7 +80,7 @@ ai-kit/
 Routes: `/` (home), `/products` (filters are kept in the URL), `/product/:slug`,
 `/cart`, `/checkout` and `/order/:id` (order confirmation).
 
-- **Home:** hero with a demo photo and demo copy for the Cobalt Row brand,
+- **Home:** hero with a demo photo and demo copy for the Ochre Row brand,
   category chips, eight featured products (best rated) and a four-product offers
   row sorted by discount. Each section loads and fails on its own, with a retry
   action.
@@ -196,6 +199,16 @@ Sample content:
 - Orders, customers and the admin panel still read from `src/data`, so admin
   products do not match the 194 storefront products. That is deliberate for
   the demo and is the next thing to connect to a real backend.
+
+## Your own images
+
+Put photos in `public/images` and reference them as `/images/...` from the
+product data. Components accept absolute `http(s)` URLs and root-relative paths;
+anything else is a `[FOTO: ...]` marker, and a missing file falls back to the
+marker instead of breaking the layout. The home hero already points to
+`/images/hero.webp` (drop the file in `public/images`), and sample products can
+point at your files through `src/data/product-images.ts`. See `docs/images.md`
+for ratios, formats, caching and the production/CDN path.
 
 ## Connecting your own API
 

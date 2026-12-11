@@ -10,9 +10,16 @@ All notable changes to this project are documented in this file.
   image]` fallback), the "Phase 2 · Storefront" badge became the brand tagline,
   featured products went from four to eight, and a new **Offers** section lists
   the four biggest discounts.
-- Demo brand **Cobalt Row**: tagline, headline, intro and meta description on
+- Demo brand **Ochre Row**: tagline, headline, intro and meta description on
   the home page, and the name replaces `[BRAND]` in the header, footer, page
   titles, `/blocks` and `index.html`.
+- Your own images: `public/images` with a `/images/...` path convention,
+  `isImageSource` in `src/lib/image.ts` shared by `ProductCard`,
+  `CartLineItem` and `ProductImage`, an optional `PRODUCT_IMAGE_OVERRIDES` map
+  for the sample DummyJSON catalog, and `docs/images.md` with sizes, formats,
+  caching and licensing notes.
+- The home hero now loads `/images/hero.webp`, so it shows the
+  `[FOTO: hero image]` marker until that file is added to `public/images`.
 - `getDiscountedProducts` in `src/lib/api/products.ts` and
   `useDiscountedProducts` in `src/hooks/use-catalog.ts`. Offers are derived from
   `compareAtPrice`, so they work with either catalog source.

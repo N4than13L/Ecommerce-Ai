@@ -19,7 +19,7 @@ decision or pending item changes.
 
 ### Storefront
 
-- Home with a hero (demo photo + Cobalt Row demo copy), category chips, eight
+- Home with a hero (demo photo + Ochre Row demo copy), category chips, eight
   best-rated featured products and four offers sorted by discount.
 - Product listing with search, category and sort filters kept in the URL.
 - Product detail with variant selector, stock state, quantity stepper and
@@ -30,7 +30,8 @@ decision or pending item changes.
   types, caches it in memory and switches between the bundled snapshot
   (`sample`, default) and the live API (`remote`) with a fallback.
 - Product photos are rendered from the API with lazy loading and a `[FOTO: ...]`
-  fallback.
+  fallback. Components also accept your own files from `public/images` as
+  root-relative paths (`/images/...`).
 - Cart changes announced to screen readers.
 - Loading, empty and error states with retry actions.
 
@@ -125,9 +126,15 @@ accessibility notes.
 - Product images are shown when the first image is an `http(s)` URL, with
   `loading="lazy"` and a marker fallback. Sample photos come from DummyJSON's
   CDN and are demo-only; the user approved using them for now.
-- Demo brand: **Cobalt Row**, tagline "Modern basics, fair prices." The name is
+- Demo brand: **Ochre Row**, tagline "Modern basics, fair prices." The name is
   a literal in the header, footer, page titles and `index.html`; there is no
   shared constant, matching the starter's copy-paste design.
+- Own images: files live in `public/images` and are referenced as
+  `/images/...`. `isImageSource` in `src/lib/image.ts` accepts absolute
+  `http(s)` URLs and root-relative paths, and rejects everything else as a
+  `[FOTO: ...]` marker. The sample catalog can override CDN photos through
+  `src/data/product-images.ts`. The hero already points to
+  `/images/hero.webp`; until the file exists, it shows the marker and a 404.
 - Home page (option B + C): the hero uses a demo product photo and placeholder
   copy, featured products went from four to eight, and a new Offers row shows
   the four biggest discounts. Offers are derived from `compareAtPrice` in
@@ -139,7 +146,7 @@ accessibility notes.
 
 These came from the Phase 4 block review. The reuse, demo, orders-table and
 documentation fixes were applied in a later pass, and the hero badge was
-replaced by the Cobalt Row tagline. The items below are still open and
+replaced by the Ochre Row tagline. The items below are still open and
 need a decision, so do not apply them unless the user asks.
 
 | Priority | Finding | Where |
@@ -158,8 +165,8 @@ need a decision, so do not apply them unless the user asks.
 - No product, inventory or customer editing; no refunds or stock changes.
 - No test runner and no automated tests.
 - Product photos come from the DummyJSON CDN and are demo content, not cleared
-  for commercial use. Replace them before shipping. This includes the home hero
-  photo.
+  for commercial use. Replace them before shipping, including the home hero
+  photo. Your own files can go in `public/images`; see `docs/images.md`.
 - Offers only appear for products whose cheapest variant has a
   `compareAtPrice`; a catalog without sale prices shows the empty state.
 - `src/lib/api/dummyjson-products.json` is a 136 kB snapshot of DummyJSON
@@ -170,7 +177,7 @@ need a decision, so do not apply them unless the user asks.
   is the next step.
 - The remote source has no retry and no persistence: the catalog is cached in
   memory for the session and falls back to the snapshot on failure.
-- Brand copy is demo content for **Cobalt Row**; there is no final logo, palette
+- Brand copy is demo content for **Ochre Row**; there is no final logo, palette
   or trademark check.
 - The starter makes no claim about tax, legal or payment-security compliance.
 

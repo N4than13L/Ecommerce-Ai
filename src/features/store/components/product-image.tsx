@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { isImageSource } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
 interface ProductImageProps {
@@ -11,8 +12,9 @@ interface ProductImageProps {
 }
 
 /**
- * Product photography with a marker fallback. The image loads lazily and
- * keeps a stable aspect ratio through the caller's classes.
+ * Product photography with a marker fallback. Accepts absolute `http(s)` URLs
+ * and root-relative paths from `public/`. The image loads lazily and keeps a
+ * stable aspect ratio through the caller's classes.
  */
 export function ProductImage({
   alt,
@@ -21,8 +23,7 @@ export function ProductImage({
   className,
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
-  const imageUrl =
-    src !== undefined && /^https?:\/\//.test(src) && !failed ? src : undefined;
+  const imageUrl = isImageSource(src) && !failed ? src : undefined;
   const marker =
     label !== undefined && !/^https?:\/\//.test(label)
       ? label

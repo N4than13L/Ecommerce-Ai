@@ -10,7 +10,7 @@ import { TableSkeleton } from "../components/table-skeleton";
 
 export default function AdminProductsPage() {
   usePageMeta({
-    title: "Products — Admin — Cobalt Row",
+    title: "Products — Admin — Ochre Row",
     description: "Sample products in the demo admin panel.",
   });
 

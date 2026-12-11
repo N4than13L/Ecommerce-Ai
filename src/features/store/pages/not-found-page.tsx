@@ -5,7 +5,7 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 
 export function NotFoundPage() {
   usePageMeta({
-    title: "Page not found — Cobalt Row",
+    title: "Page not found — Ochre Row",
     description: "The page you are looking for does not exist.",
   });
 

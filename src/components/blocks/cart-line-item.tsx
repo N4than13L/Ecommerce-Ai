@@ -3,6 +3,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
+import { isImageSource } from "@/lib/image";
 import { formatMoney, multiplyMoney } from "@/lib/money";
 import type { CartItem } from "@/types";
 
@@ -14,8 +15,9 @@ import type { CartItem } from "@/types";
  * the quantity and removal logic. The image and stepper are inlined on purpose
  * so this file can be copied without importing other blocks. It links to
  * `/product/:slug`; replace the `Link` with an `<a>` if you do not use React
- * Router. The image is rendered when it is an `http(s)` URL and replaced by a
- * `[FOTO: ...]` marker otherwise or if it fails to load.
+ * Router. The image is rendered when it is an `http(s)` URL or a
+ * root-relative path and replaced by a `[FOTO: ...]` marker otherwise or if it
+ * fails to load.
  */
 interface CartLineItemProps {
   item: CartItem;
@@ -34,9 +36,9 @@ export function CartLineItem({
 }: CartLineItemProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const image = item.image;
-  const isRemoteImage = image !== undefined && /^https?:\/\//.test(image);
-  const imageUrl = isRemoteImage && !imageFailed ? image : undefined;
-  const markerLabel = isRemoteImage
+  const hasImage = isImageSource(image);
+  const imageUrl = hasImage && !imageFailed ? image : undefined;
+  const markerLabel = hasImage
     ? `[FOTO: ${item.name}]`
     : (image ?? "[FOTO: product]");
 
